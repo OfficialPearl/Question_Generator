@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Question Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📘 Question Generator</h1>
+        <p>Generate 20 structured exam questions instantly</p>
+    </header>
+
+    <form action="/generate" method="post" class="form">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="text" name="subject" placeholder="Subject (e.g. ICT)" required>
+        <input type="text" name="topic" placeholder="Topic (e.g. Networking)" required>
+
+        <button type="submit">Generate 20 Questions</button>
+
+    </form>
+
+    {% if name %}
+
+    <div class="result">
+
+        <h2>Student: {{ name }}</h2>
+        <h3>Subject: {{ subject }} | Topic: {{ topic }}</h3>
+
+        <ol>
+            {% for q in questions %}
+                <li>{{ q }}</li>
+            {% endfor %}
+        </ol>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
